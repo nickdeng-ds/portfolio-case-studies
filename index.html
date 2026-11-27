@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Data science coursework and a reproducible analysis of housing prices and first marriage in Hong Kong.">
+  <title>Data Science Portfolio</title>
+  <style>
+    :root { color-scheme: light; --ink: #142e39; --muted: #47606b; --accent: #006c65; --line: #d6e2e5; --pale: #f1f7f7; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #fff; color: var(--ink); font: 1rem/1.65 system-ui, sans-serif; }
+    a { color: #00605a; text-underline-offset: .19em; }
+    a:hover { color: #153d48; }
+    a:focus-visible { outline: 3px solid #a24130; outline-offset: 4px; }
+    .wrap { width: min(100% - 2.5rem, 69rem); margin-inline: auto; }
+    header { background: var(--pale); border-bottom: 1px solid var(--line); }
+    nav { min-height: 4.5rem; display: flex; gap: 1.2rem; justify-content: space-between; align-items: center; flex-wrap: wrap; padding-block: .65rem; }
+    nav a { font-weight: 650; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 1rem; }
+    .intro { padding-block: clamp(2.1rem, 6vw, 5rem); }
+    .intro p { max-width: 43rem; }
+    h1, h2, h3 { margin: 0; font-weight: 720; line-height: 1.08; letter-spacing: -.044em; text-wrap: balance; }
+    h1 { font-size: clamp(2.65rem, 7vw, 5.7rem); }
+    h2 { font-size: clamp(1.85rem, 4vw, 3.45rem); }
+    h3 { font-size: 1.45rem; }
+    p { margin: .9rem 0 0; }
+    .lead { color: var(--muted); font-size: clamp(1.1rem, 2vw, 1.33rem); }
+    .skills { color: var(--accent); font-weight: 650; }
+    main section { padding-block: clamp(2.3rem, 6vw, 4.4rem); }
+    .project-intro { display: grid; grid-template-columns: 1.55fr 1fr; gap: 2rem; align-items: end; }
+    .project-intro p { max-width: 46rem; }
+    .project-link { justify-self: start; display: inline-block; border-radius: .25rem; background: var(--accent); color: #fff; padding: .7rem 1.05rem; font-weight: 650; text-decoration: none; }
+    .project-link:hover { color: #fff; background: #064e49; }
+    .status { margin: 0 0 .7rem; color: var(--accent); font-size: .92rem; font-weight: 700; }
+    .charts { display: grid; gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-block: 2rem; }
+    figure { margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: .5rem; }
+    img { display: block; width: 100%; height: auto; }
+    figcaption { padding: .75rem 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .91rem; }
+    .details { display: grid; gap: 1.4rem 2rem; grid-template-columns: 1.2fr 1fr; }
+    .details p { color: var(--muted); }
+    .coursework { border-top: 1px solid var(--line); }
+    .cards { margin-top: 1.3rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .cards article { padding: 1.3rem; background: var(--pale); border-radius: .5rem; }
+    .cards p { color: var(--muted); }
+    footer { border-top: 1px solid var(--line); padding-block: 1.25rem; color: var(--muted); }
+    @media (max-width: 48rem) { .project-intro, .charts, .details, .cards { grid-template-columns: 1fr; } .project-intro { gap: 1.25rem; } }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="wrap" aria-label="Portfolio navigation">
+      <a href="#about">Portfolio</a>
+      <div class="nav-links"><a href="#project">Semester project</a><a href="#coursework">Coursework</a></div>
+    </nav>
+    <div class="intro wrap" id="about">
+      <h1>Data science portfolio</h1>
+      <p class="lead">I use Python to prepare datasets, explore patterns and communicate findings through reproducible analyses and visualizations.</p>
+      <p class="skills">Python · pandas · Jupyter · Exploratory data analysis · Data visualization</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="project" aria-labelledby="project-title">
+      <div class="project-intro">
+        <div>
+          <p class="status">CISC7204 Semester Project · Ongoing</p>
+          <h2 id="project-title">Housing prices and first marriage in Hong Kong</h2>
+          <p class="lead">How did private housing prices and median ages at first marriage move between 1997 and 2025?</p>
+        </div>
+        <a class="project-link" data-repository="hk-housing-first-marriage" href="../data-science-project/README.md">View analysis and data</a>
+      </div>
+      <div class="charts">
+        <figure>
+          <img src="price-index.png" width="1160" height="590" alt="The price index rises from 163.1 in 1997 to 290.1 in 2025 and falls after its 2021 peak.">
+          <figcaption>Private housing prices fell 26.1% from 2021 to 2025.</figcaption>
+        </figure>
+        <figure>
+          <img src="first-marriage-age.png" width="1160" height="590" alt="Median first-marriage ages rise from 29.6 to 32.9 years for men and from 26.8 to 31.3 years for women.">
+          <figcaption>Median first-marriage ages rose by 0.7 years for both sexes over the same four years.</figcaption>
+        </figure>
+      </div>
+      <div class="details">
+        <div>
+          <h3>Approach and findings</h3>
+          <p>I focused on housing-price data preparation, documenting cleaning and chart steps, and integrating the team proposal. This case study aligns two public annual series by year. For the 28 year-on-year pairs from 1998 to 2025, the association between price growth and change in median age was −0.336 for men and −0.045 for women.</p>
+        </div>
+        <div>
+          <h3>Limitation</h3>
+          <p>The territory-wide index does not measure what individual households can afford. The annual observations can show associations in this period. Individual marriage decisions and causal effects cannot be inferred from them.</p>
+        </div>
+      </div>
+    </section>
+    <section class="coursework" id="coursework" aria-labelledby="coursework-title">
+      <h2 id="coursework-title">Coursework</h2>
+      <div class="cards">
+        <article>
+          <h3>King County house sales</h3>
+          <p>Assignment 01 · Compared sale prices by waterfront status and evaluated linear and polynomial Ridge regression.</p>
+          <p><a data-repository="assignment-01-housing" href="../assignment-01-housing/README.md">Read the housing notebook</a></p>
+        </article>
+        <article>
+          <h3>Automobile sales and recessions</h3>
+          <p>Assignment 02 · Visualized how average automobile sales differed by vehicle type and recession status.</p>
+          <p><a data-repository="assignment-02-auto-sales" href="../assignment-02-auto-sales/README.md">Read the automobile notebook</a></p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap">CISC7204 Data Science and Data Visualization</div></footer>
+  <script>
+    const siteSuffix = '.github.io';
+    const siteHost = window.location.hostname;
+    if (siteHost.endsWith(siteSuffix)) {
+      const owner = siteHost.slice(0, -siteSuffix.length);
+      for (const link of document.querySelectorAll('[data-repository]')) {
+        link.href = `https://github.com/${owner}/${link.dataset.repository}`;
+      }
+    }
+  </script>
+</body>
+</html>
